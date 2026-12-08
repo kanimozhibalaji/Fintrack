@@ -1,0 +1,37 @@
+
+/* =========================================
+   3. MAIN APPLICATION LAYOUT
+========================================= */
+
+.main-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: #172554;
+  color: white;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
+
+/* Theme-aware application layout */
+:root[data-theme="dark"] .main-layout, :root[data-theme="dark"] .main-area, :root[data-theme="dark"] .main-content { background: var(--app-bg); color: var(--text-primary); }
+:root[data-theme="dark"] .sidebar { background: var(--sidebar-bg); color: var(--text-primary); border-right: 1px solid var(--border); }
+
+.main-layout, .main-area, .main-content { background: var(--app-bg); color: var(--text-primary); }

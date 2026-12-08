@@ -1,0 +1,415 @@
+.budgets-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px;
+}
+
+.budgets-heading,
+.budget-overview-header,
+.budget-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.budgets-heading h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.budgets-heading p,
+.budget-overview-header p,
+.budget-list-header p {
+  color: #94a3b8;
+  margin: 7px 0 0;
+  font-size: 14px;
+}
+
+.budget-add-btn {
+  background: #6366f1;
+  color: white;
+  border: none;
+  padding: 12px 17px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.budget-add-btn:hover {
+  background: #4f46e5;
+}
+
+/* Summary cards */
+.budget-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.budget-summary-card {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #edf0f5;
+}
+
+.budget-summary-card > span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.budget-summary-card h2 {
+  font-size: 24px;
+  margin: 13px 0 8px;
+}
+
+.budget-summary-card p {
+  margin: 0;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.budget-spent {
+  color: #f59e0b;
+}
+
+.budget-remaining {
+  color: #10b981;
+}
+
+.budget-over {
+  color: #ef4444 !important;
+}
+
+/* Overall budget */
+.budget-overview-panel {
+  background: white;
+  border: 1px solid #edf0f5;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.budget-overview-header h3,
+.budget-list-header h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.budget-overview-header strong {
+  font-size: 22px;
+}
+
+.budget-progress-track {
+  height: 9px;
+  background: #f1f5f9;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 18px;
+}
+
+.overall-track {
+  height: 12px;
+}
+
+.budget-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+  background: #10b981;
+}
+
+.budget-progress-fill.warning-limit {
+  background: #f59e0b;
+}
+
+.budget-progress-fill.over-limit {
+  background: #ef4444;
+}
+
+.budget-overview-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Category budget cards */
+.budget-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.budget-category-card {
+  background: white;
+  border: 1px solid #edf0f5;
+  border-radius: 14px;
+  padding: 22px;
+  transition: box-shadow 0.2s;
+}
+
+.budget-category-card:hover {
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+}
+
+.budget-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.budget-category-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.budget-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.budget-card-actions button {
+  border: none;
+  background: #f1f5f9;
+  color: #64748b;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.budget-card-actions .budget-delete-action {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.budget-category-card h3 {
+  margin: 18px 0 12px;
+  font-size: 16px;
+}
+
+.budget-card-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.budget-card-amount strong {
+  font-size: 21px;
+}
+
+.budget-card-amount span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.budget-card-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.budget-alert {
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-size: 12px;
+}
+
+.budget-alert.warning {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.budget-alert.danger {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.budget-empty {
+  background: white;
+  border: 1px solid #edf0f5;
+  border-radius: 14px;
+  padding: 36px;
+  text-align: center;
+}
+
+.budget-empty p {
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+/* Modal */
+.budget-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.budget-modal {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  border-radius: 16px;
+  background: white;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.budget-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.budget-modal-header h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.budget-modal-header button {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: #f1f5f9;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.budget-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.budget-modal label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.budget-modal input,
+.budget-modal select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dbe2ea;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+  background: white;
+}
+
+.budget-modal input:focus,
+.budget-modal select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px #6366f120;
+}
+
+.budget-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.budget-cancel-btn,
+.budget-save-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.budget-cancel-btn {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.budget-save-btn {
+  background: #6366f1;
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .budget-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .budget-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .budgets-page {
+    padding: 16px;
+  }
+
+  .budgets-heading {
+    align-items: flex-start;
+  }
+
+  .budget-add-btn {
+    padding: 10px 12px;
+  }
+
+  .budget-overview-panel,
+  .budget-category-card,
+  .budget-summary-card {
+    padding: 17px;
+  }
+
+  .budget-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .budget-cancel-btn,
+  .budget-save-btn {
+    width: 100%;
+  }
+}
+/* Dark theme - Budgets */
+:root[data-theme="dark"] .budgets-page, :root[data-theme="dark"] .budget-page { color: var(--text-primary); }
+:root[data-theme="dark"] .budgets-page h1, :root[data-theme="dark"] .budgets-page h2, :root[data-theme="dark"] .budgets-page h3, :root[data-theme="dark"] .budget-page h1, :root[data-theme="dark"] .budget-page h2, :root[data-theme="dark"] .budget-page h3 { color: var(--text-primary); }
+:root[data-theme="dark"] .budget-card, :root[data-theme="dark"] .budget-overview-card, :root[data-theme="dark"] .budget-summary-card, :root[data-theme="dark"] .budget-modal { background: var(--surface); color: var(--text-primary); border-color: var(--border); box-shadow: var(--shadow); }
+:root[data-theme="dark"] .budgets-page input, :root[data-theme="dark"] .budgets-page select, :root[data-theme="dark"] .budget-page input, :root[data-theme="dark"] .budget-page select { background: var(--input-bg); color: var(--text-primary); border-color: var(--border); }
+:root[data-theme="dark"] .budget-progress, :root[data-theme="dark"] .budget-progress-track { background: var(--surface-muted); }
+:root[data-theme="dark"] .budget-overview-panel,
+:root[data-theme="dark"] .budget-category-card,
+:root[data-theme="dark"] .budget-modal { background: var(--surface); color: var(--text-primary); border-color: var(--border); }
+:root[data-theme="dark"] .budgets-page :is(h1,h2,h3,h4,strong) { color: var(--text-primary); }
+:root[data-theme="dark"] .budgets-page :is(p,span,label) { color: var(--text-secondary); }
+:root[data-theme="dark"] .budget-modal-overlay { background: rgba(0,0,0,.68); }
+:root[data-theme="dark"] .budget-modal input,
+:root[data-theme="dark"] .budget-modal select { background: var(--input-bg); color: var(--text-primary); border-color: var(--border); }

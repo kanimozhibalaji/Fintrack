@@ -1,0 +1,292 @@
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: #f5f7fb;
+  color: #1e293b;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+
+
+
+/* =========================================
+   12. RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .balance-card {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================
+   13. RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .main-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    min-height: auto;
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+  }
+
+  .sidebar-brand {
+    margin-bottom: 18px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar-label,
+  .sidebar-bottom,
+  .sidebar-item span:last-child {
+    display: none;
+  }
+
+  .sidebar-item {
+    justify-content: center;
+    width: auto;
+    padding: 12px;
+  }
+
+  .main-area {
+    width: 100%;
+  }
+
+  .header {
+    padding: 16px;
+  }
+
+  .dashboard-page {
+    padding: 16px;
+  }
+
+  .dashboard-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 23px;
+  }
+
+  .date-button {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .balance-card {
+    grid-column: auto;
+  }
+
+  .dashboard-panel {
+    padding: 18px;
+  }
+
+  .balance-card,
+  .summary-card {
+    padding: 20px;
+  }
+}
+
+/* =========================
+   GLOBAL THEME TOKENS
+========================= */
+:root {
+  color-scheme: light;
+  --app-bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --text-primary: #172033;
+  --text-secondary: #64748b;
+  --border: #e5eaf2;
+  --input-bg: #ffffff;
+  --sidebar-bg: #172554;
+  --header-bg: #ffffff;
+  --hover-bg: #f1f5f9;
+  --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --app-bg: #0b1220;
+  --surface: #151f30;
+  --surface-muted: #1b293d;
+  --text-primary: #edf3fc;
+  --text-secondary: #a9b7ca;
+  --border: #2b3a50;
+  --input-bg: #101a2a;
+  --sidebar-bg: #101a2a;
+  --header-bg: #151f30;
+  --hover-bg: #223149;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--text-primary);
+  transition: background-color .2s ease, color .2s ease;
+}
+#root { background: var(--app-bg); color: var(--text-primary); }
+button, input, select, textarea { font: inherit; }
+input, select, textarea { color: var(--text-primary); }
+
+/* =========================================
+   CONSISTENT DARK THEME OVERRIDES
+========================================= */
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root {
+  background: var(--app-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"]
+:is(.dashboard-page, .transactions-page, .budgets-page, .analytics-page,
+    .recurring-page, .profile-page, .settings-page) {
+  background: var(--app-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"]
+:is(.summary-card, .balance-card, .dashboard-panel,
+    .transaction-summary-card, .transactions-panel, .transaction-modal,
+    .budget-summary-card, .budget-overview-panel, .budget-category-card,
+    .budget-modal, .analytics-card, .analytics-chart-card,
+    .analytics-insights, .analytics-insight,
+    .recurring-summary-card, .recurring-table-card, .recurring-modal,
+    .profile-overview, .profile-form,
+    .settings-card) {
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+:root[data-theme="dark"]
+:is(.dashboard-page, .transactions-page, .budgets-page, .analytics-page,
+    .recurring-page, .profile-page, .settings-page)
+:is(h1, h2, h3, h4) {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"]
+:is(.dashboard-page, .transactions-page, .budgets-page, .analytics-page,
+    .recurring-page, .profile-page, .settings-page)
+:is(p, label, small) {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"]
+:is(.transaction-table th, .recurring-table th) {
+  background: var(--surface-muted) !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border) !important;
+}
+
+:root[data-theme="dark"]
+:is(.transaction-table td, .recurring-table td) {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+
+:root[data-theme="dark"]
+:is(.transaction-toolbar input, .transaction-toolbar select,
+    .transaction-modal input, .transaction-modal select,
+    .budgets-page input, .budgets-page select,
+    .budget-modal input, .budget-modal select,
+    .analytics-period, .analytics-page select,
+    .recurring-page input, .recurring-page select,
+    .profile-page input,
+    .settings-page select,
+    .settings-control select,
+    .date-button) {
+  background: var(--input-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+
+:root[data-theme="dark"]
+:is(.transaction-modal-overlay, .budget-modal-overlay,
+    .recurring-modal-overlay) {
+  background: rgba(0, 0, 0, 0.68) !important;
+}
+
+:root[data-theme="dark"]
+:is(.income-text, .analytics-income h2) {
+  color: #4ade80 !important;
+}
+
+:root[data-theme="dark"]
+:is(.expense-text, .analytics-expense h2) {
+  color: #f87171 !important;
+}
+
+:root[data-theme="dark"]
+:is(.budget-progress, .budget-progress-track,
+    .transaction-table-wrapper, .recurring-search,
+    .clear-filters-btn, .recurring-clear-btn) {
+  background: var(--surface-muted) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+
+/* Dark mode interaction states and light-only authentication pages */
+:root[data-theme="dark"] .transaction-table tbody tr { transition: background-color .18s ease; }
+:root[data-theme="dark"] .transaction-table tbody tr:hover,
+:root[data-theme="dark"] .transaction-table tbody tr:hover > td { background: #26374f !important; color: #f1f5f9 !important; }
+:root[data-theme="dark"] .transaction-table tbody tr:hover .income-text { color: #86efac !important; }
+:root[data-theme="dark"] .transaction-table tbody tr:hover .expense-text { color: #fca5a5 !important; }
+:root[data-theme="dark"] .budget-category-card { transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+:root[data-theme="dark"] .budget-category-card:hover { background: #1c2b40 !important; border-color: #526987 !important; box-shadow: 0 8px 24px rgba(0,0,0,.28) !important; }
+:root[data-theme="dark"] .auth-page { background: #f1f5f9 !important; color: #0f172a !important; }
+:root[data-theme="dark"] .auth-card { background: #fff !important; color: #0f172a !important; border: 1px solid #e2e8f0 !important; box-shadow: 0 12px 40px rgba(15,23,42,.08) !important; }
+:root[data-theme="dark"] .auth-card h1, :root[data-theme="dark"] .auth-brand h2 { color: #0f172a !important; }
+:root[data-theme="dark"] .auth-subtitle, :root[data-theme="dark"] .auth-switch { color: #64748b !important; }
+:root[data-theme="dark"] .auth-field label { color: #334155 !important; }
+:root[data-theme="dark"] .auth-field input { background: #fff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+:root[data-theme="dark"] .auth-field input::placeholder { color: #94a3b8 !important; }
+:root[data-theme="dark"] .auth-switch a { color: #2563eb !important; }

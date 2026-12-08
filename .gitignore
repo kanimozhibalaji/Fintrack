@@ -1,0 +1,12 @@
+
+node_modules/
+dist/
+.expo/
+.env
+.env.*
+!.env.example
+server/.env
+mobile/.env
+*.log
+.DS_Store
+coverage/

@@ -1,0 +1,175 @@
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: #172554;
+  color: white;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+
+/* =========================================
+   SIDEBAR BRAND
+========================================= */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px;
+  margin-bottom: 40px;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #6366f1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.sidebar-brand h2 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.sidebar-label {
+  font-size: 11px;
+  color: #94a3b8;
+  letter-spacing: 1.5px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+}
+
+
+/* =========================================
+   SIDEBAR NAVIGATION
+========================================= */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 14px;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.sidebar-item:hover {
+  background: #26376b;
+  color: white;
+}
+
+.sidebar-item.active {
+  background: #6366f1;
+  color: white;
+}
+
+.sidebar-menu-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 18px;
+}
+
+
+/* =========================================
+   SIDEBAR BOTTOM
+========================================= */
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.sidebar-upgrade {
+  background: #26376b;
+  padding: 16px;
+  border-radius: 14px;
+  margin-top: 24px;
+}
+
+.upgrade-icon {
+  font-size: 23px;
+  margin-bottom: 12px;
+  color: #a5b4fc;
+}
+
+.sidebar-upgrade strong {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sidebar-upgrade p {
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE SIDEBAR
+========================================= */
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+}
+
+@media (max-width: 650px) {
+  .sidebar {
+    min-height: auto;
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+  }
+
+  .sidebar-brand {
+    margin-bottom: 18px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar-label,
+  .sidebar-bottom,
+  .sidebar-item span:last-child {
+    display: none;
+  }
+
+  .sidebar-item {
+    justify-content: center;
+    width: auto;
+    padding: 12px;
+  }
+}
+/* Theme-aware sidebar */
+:root[data-theme="dark"] .sidebar { background: var(--sidebar-bg); color: var(--text-primary); border-right: 1px solid var(--border); }
+:root[data-theme="dark"] .sidebar-item { color: var(--text-secondary); }
+:root[data-theme="dark"] .sidebar-item:hover, :root[data-theme="dark"] .sidebar-item.active { background: #293b55; color: #ffffff; }
+:root[data-theme="dark"] .sidebar-upgrade { background: var(--surface-muted); border: 1px solid var(--border); }
